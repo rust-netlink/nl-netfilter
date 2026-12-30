@@ -1,0 +1,50 @@
+[package]
+name = "nl-netfilter"
+version = "0.1.0"
+authors = ["Gris Ge <cnfourt@gmail.com>"]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Linux netlink library for nftables management"
+documentation = "https://docs.rs/nl-netfilter"
+repository = "https://github.com/rust-netlink/nl-netfilter"
+keywords = ["network", "nftables", "netlink", "firewall"]
+categories = ["network-programming", "os"]
+readme = "README.md"
+
+[lib]
+name = "nl_netfilter"
+path = "src/lib.rs"
+crate-type = ["lib"]
+
+[features]
+default = ["tokio_socket"]
+tokio_socket = ["netlink-proto/tokio_socket", "tokio"]
+async_io_socket = ["netlink-proto/async_io_socket"]
+
+[dependencies]
+futures-util = "0.3.11"
+libc = "0.2"
+log = "0.4.26"
+netlink-packet-core = "1.0.0"
+netlink-packet-netfilter = { version = "1.0.0-rc1", default-features = false, features = ["nftables", "control"] }
+netlink-proto = { version = "1.0.0-rc4", default-features = false }
+tokio = { version = "1.44.0", features = ["rt"], optional = true }
+
+[dev-dependencies]
+async-io = "2"
+env_logger = "0.11.0"
+pretty_assertions = "1.4.1"
+tokio = { version = "1.9.0", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "show_ruleset"
+required-features = ["tokio_socket"]
+
+[[example]]
+name = "apply_hotspot_nat"
+required-features = ["tokio_socket"]
+
+[[example]]
+name = "show_ruleset_async_io"
+required-features = ["async_io_socket"]
